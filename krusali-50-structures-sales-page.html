@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Book 50 โครงสร้างประโยคพื้นฐาน (1,500 ประโยค) - ครูสาลี่</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Poppins:wght@600;700&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --bg: #f4f8fc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line-green: #06c755;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', 'Kanit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 40px 26px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(30, 58, 138, 0.25);
+      margin-bottom: 26px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      max-width: 720px;
+      margin: 0 auto 24px;
+      opacity: 0.96;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 12px 26px;
+      border-radius: 14px;
+      font-family: 'Sarabun', 'Kanit', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-line {
+      background: var(--line-green);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(6, 199, 85, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* Section Card */
+    .section {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .section h2 {
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .feature-box {
+      background: var(--accent-soft);
+      border-left: 6px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .feature-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    .feature-box p {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* Set List */
+    .set-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .set-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .set-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* Sample Preview */
+    .sample-card {
+      background: #eff6ff;
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+
+    .sample-en {
+      font-family: 'Poppins', 'Sarabun', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .sample-ph {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .sample-th { color: var(--muted); font-weight: 600; }
+
+    /* Pricing & QR Box */
+    .order-box {
+      background: linear-gradient(160deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 3px solid var(--primary);
+      border-radius: 22px;
+      padding: 30px 24px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .price-old {
+      text-decoration: line-through;
+      color: #64748b;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .price-now {
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      font-weight: 800;
+      color: #be123c;
+      line-height: 1.15;
+      margin: 4px 0 10px;
+    }
+
+    .qr-wrap {
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 300px;
+      margin: 18px auto;
+    }
+
+    .qr-wrap img {
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 8px;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .qr-placeholder-note {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .qr-drive-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px dashed #cbd5e1;
+      padding: 12px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 800; font-size: 1.08rem; color: #0f172a; margin-bottom: 2px; }
+    .faq-a { color: var(--muted); font-size: 1rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 30px 18px; }
+      .section, .order-box { padding: 22px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="badge">✨ E-Book ตัวอักษรใหญ่พิเศษ • อ่านสบายตา ไม่ต้องเพ่ง</div>
+      <h1>【 50 โครงสร้างประโยคพื้นฐาน 】<br>พูดอังกฤษได้ทันที 1,500 ประโยค</h1>
+      <p>รวมครบทั้ง 5 ชุด สำหรับนักเรียน นักศึกษา คนทำงาน และพ่อแม่คุยกับลูก พร้อมคำอ่านภาษาไทยขีดเส้นใต้พยางค์เน้นเสียง และไฟล์ App Box กดฟังเสียง en-US ได้ทุกประโยค</p>
+      <div class="cta-row">
+        <a href="#order" class="btn btn-line">💬 สั่งซื้อเลยทาง LINE (350.-)</a>
+        <a href="#preview" class="btn btn-outline">👀 ดูตัวอย่างเนื้อหา</a>
+      </div>
+    </section>
+
+    <!-- 2. Why This Book -->
+    <section class="section">
+      <h2>🌈 ทำไมชุดนี้ถึงเหมาะกับคนเริ่มต้นใหม่?</h2>
+      <div class="grid-3">
+        <div class="feature-box">
+          <h3>🔤 ตัวอักษรใหญ่พิเศษ</h3>
+          <p>ใช้ฟอนต์ Sarabun อ่านชัดบนมือถือ แท็บเล็ต และพิมพ์ลงกระดาษ A4 ได้สวย ไม่ต้องใส่แว่นเพ่ง</p>
+        </div>
+        <div class="feature-box">
+          <h3>🗣️ คำอ่านเน้นเสียงทุกประโยค</h3>
+          <p>ขีดเส้นใต้พยางค์ที่ต้องเน้นเสียงชัดเจน ออกเสียงตามได้ทันที แม้ไม่เก่งภาษาอังกฤษมาก่อน</p>
+        </div>
+        <div class="feature-box">
+          <h3>🔊 แถม App Box ฟังเสียงได้</h3>
+          <p>กดฟังเสียงสำเนียงอเมริกัน (en-US) ปรับความเร็วช้า-ปกติได้ และค้นหาประโยคได้ในคลิกเดียว</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Curriculum (5 Sets) -->
+    <section class="section">
+      <h2>📚 สิ่งที่อยู่ในชุดทั้ง 5 เล่ม (โครงสร้างที่ 1–50)</h2>
+      <div class="set-list">
+        <div class="set-item">
+          <span class="set-num">ชุดที่ 1</span>
+          <div><strong>โครงสร้างที่ 1–10 (300 ประโยค):</strong> ความต้องการ ความจำเป็น แผนการ การอาสาช่วย คำถามขอความช่วยเหลือ และคำชักชวน</div>
+        </div>
+        <div class="set-item">
+          <span class="set-num">ชุดที่ 2</span>
+          <div><strong>โครงสร้างที่ 11–20 (300 ประโยค):</strong> การขอร้องอย่างสุภาพ ปฏิเสธแบบถนอมน้ำใจ เสนอไอเดีย ขอโทษ และประสบการณ์</div>
+        </div>
+        <div class="set-item">
+          <span class="set-num">ชุดที่ 3</span>
+          <div><strong>โครงสร้างที่ 21–30 (300 ประโยค):</strong> การขออนุญาต ความถนัด การบอกระยะเวลา ทางเลือก และการให้กำลังใจ</div>
+        </div>
+        <div class="set-item">
+          <span class="set-num">ชุดที่ 4</span>
+          <div><strong>โครงสร้างที่ 31–40 (300 ประโยค):</strong> การวางแผน ทักษะ การบอกสิ่งที่ลืม คำสัญญา และมุมมองความคิดเห็น</div>
+        </div>
+        <div class="set-item">
+          <span class="set-num">ชุดที่ 5</span>
+          <div><strong>โครงสร้างที่ 41–50 (300 ประโยค):</strong> ประสบการณ์ไม่เคยทำ การถามเวลา การเรียนรู้สิ่งใหม่ และคำบอกลาอย่างอบอุ่น</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Sample Preview -->
+    <section class="section" id="preview">
+      <h2>👀 ตัวอย่างประโยคจริง 3 กลุ่มผู้เรียน</h2>
+      <div class="sample-card">
+        <div class="sample-en">🎒 นักเรียน: I want to practice speaking English.</div>
+        <div class="sample-ph">🗣️ ไอ <u>วอนท์</u> ทู <u>แพร็ค</u>-ทิส <u>สปีค</u>-กิ้ง <u>อิง</u>-ลิช</div>
+        <div class="sample-th">→ ฉันอยากฝึกพูดภาษาอังกฤษ</div>
+      </div>
+      <div class="sample-card">
+        <div class="sample-en">💼 คนทำงาน: Could you please double-check the price?</div>
+        <div class="sample-ph">🗣️ คูด ยู พลีส <u>ดับ</u>-เบิล-เช็ค เดอะ ไพรซ์</div>
+        <div class="sample-th">→ รบกวนช่วยตรวจสอบราคาซ้ำอีกครั้งได้ไหมครับ?</div>
+      </div>
+      <div class="sample-card">
+        <div class="sample-en">👨‍👩‍👧‍👦 พ่อแม่คุยกับลูก: See you at grandma’s house!</div>
+        <div class="sample-ph">🗣️ ซี ยู แอท <u>แกรน</u>-ม่าส์ เฮาส์</div>
+        <div class="sample-th">→ แล้วเจอกันที่บ้านคุณยายนะจ๊ะ!</div>
+      </div>
+    </section>
+
+    <!-- 5. Order & QR Code Section -->
+    <section class="order-box" id="order">
+      <div class="badge" style="background:#fee2e2; color:#be123c;">🔥 ราคาพิเศษช่วงเปิดตัว</div>
+      <div class="price-old">ราคาปกติ 690 บาท</div>
+      <div class="price-now">350 บาท</div>
+      <p style="font-size:1.1rem; font-weight:700; color:#1e293b;">รับครบทั้งไฟล์ PDF E-Book 50 โครงสร้าง (1,500 ประโยค) + App Box กดฟังเสียง en-US</p>
+
+      <div class="qr-wrap">
+        <img id="qrImage" src="https://drive.google.com/thumbnail?id=15QUHKZ0AydgD0RV1Dw7krW61xdHuipdE&sz=w800" alt="QR Code สำหรับชำระเงิน" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='block';">
+        <div id="qrFallback" style="display:none; padding:18px 10px; background:#f8fafc; border-radius:10px; color:#64748b; font-weight:700;">
+          หากรูป QR ไม่ขึ้น กรุณากดลิงก์เปิดดูรูปด้านล่างค่ะ
+        </div>
+        <div class="qr-placeholder-note">สแกน QR Code เพื่อชำระเงิน แล้วส่งสลิปทาง LINE ได้เลยค่ะ</div>
+        <a class="qr-drive-link" href="https://drive.google.com/file/d/15QUHKZ0AydgD0RV1Dw7krW61xdHuipdE/view?usp=sharing" target="_blank" rel="noopener">🔍 กดเปิดดูรูป QR Code แบบเต็มจอ</a>
+      </div>
+
+      <div class="cta-row">
+        <a id="lineOrderBtn" href="https://lin.ee/dHsaCTA" target="_blank" rel="noopener" class="btn btn-line">
+          💬 แจ้งโอน / สั่งซื้อทาง LINE
+        </a>
+      </div>
+      <p style="margin-top:12px; font-size:0.95rem; color:#475569;">โอนแล้วส่งสลิปทาง LINE รับลิงก์ดาวน์โหลด Google Drive ได้ทันทีค่ะ</p>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="section">
+      <h2>❓ คำถามที่พบบ่อย</h2>
+      <div class="faq-item">
+        <div class="faq-q">1. ได้รับไฟล์เป็นรูปแบบไหน?</div>
+        <div class="faq-a">ได้รับเป็นลิงก์ดาวน์โหลดไฟล์ PDF ขนาด A4 ตัวอักษรใหญ่ (เปิดอ่านได้ทุกมือถือ/iPad หรือปริ้นท์เป็นเล่มได้) และไฟล์ HTML App Box กดฟังเสียง en-US ค่ะ</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">2. พื้นฐานน้อยมาก อ่านภาษาอังกฤษไม่ออกเลย เรียนได้ไหม?</div>
+        <div class="faq-a">เรียนได้ค่ะ ทุกประโยคมีคำอ่านภาษาไทยแบบขีดเส้นใต้พยางค์เน้นเสียง พร้อมคำแปลชัดเจนและปุ่มกดฟังเสียงให้ฝึกตามได้ทันที</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">3. สั่งซื้อแล้วจะได้รับไฟล์เมื่อไหร่?</div>
+        <div class="faq-a">หลังแจ้งสลิปทาง LINE ครูสาลี่จะส่งลิงก์ Google Drive ให้กดดาวน์โหลดได้เลยค่ะ</div>
+      </div>
+    </section>
+
+    <footer>
+      จัดทำโดย: ครูสาลี่ -- อังกฤษฉบับคนเรียนไม่รู้เรื่อง
+    </footer>
+
+  </div>
+
+  <script>
+    const LINE_URL = "https://lin.ee/dHsaCTA";
+    const QR_IMAGE_URL = "https://drive.google.com/thumbnail?id=15QUHKZ0AydgD0RV1Dw7krW61xdHuipdE&sz=w800";
+
+    document.getElementById("lineOrderBtn").href = LINE_URL;
+    document.getElementById("qrImage").src = QR_IMAGE_URL;
+  </script>
+</body>
+</html>
